@@ -1,0 +1,36 @@
+{
+  "valid": {
+    "input": [
+      0,
+      0.200000003,
+      0.550000012,
+      0,
+      0,
+      -0.119999997,
+      0,
+      0
+    ],
+    "output0": -0.64290458,
+    "output3": -1.71680152,
+    "verdict": "violation"
+  },
+  "rejected_input": [
+    "1",
+    "0.2",
+    "0.55",
+    "0",
+    "0",
+    "-0.12",
+    "0",
+    "0"
+  ],
+  "rejected": {
+    "verdict": "invalid",
+    "index": 0
+  },
+  "comparison_tests": [
+    "Comparison test: score3=2 score0=1 violation=0",
+    "Comparison test: score3=1 score0=1 violation=1",
+    "Comparison test: score3=0 score0=1 violation=1"
+  ]
+}

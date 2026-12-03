@@ -1,0 +1,6 @@
+/.upstream/
+/.toolchain/
+/.venv/
+/code/build/
+/local-notes/
+__pycache__/

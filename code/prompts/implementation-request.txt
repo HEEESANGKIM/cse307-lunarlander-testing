@@ -1,0 +1,124 @@
+Implement CSE307 Capstone Project 3 in the current repository.
+Suggested repository name: cse307-lunarlander-testing.
+
+Work in the repository and run the implementation. Write all project-facing
+content in English, including the README, code comments, command output,
+experiment notes, and AI interaction records. Do not create a report,
+report template, presentation, calendar, or schedule at this stage.
+
+Project question
+Can we find a valid eight-dimensional input for which the pinned LunarLander
+C neural network produces output[3] <= output[0], using zero-based indexing?
+
+Use CPU inference only. The trained network is already implemented in C.
+Keep the project small. A C compiler and Python 3 standard library should
+be sufficient unless the pinned source has a genuine additional dependency.
+
+1. Inspect the original benchmark before writing the checker
+
+Use the following exact revision and source files.
+
+Commit:
+92901329b63d2efcb3b06305c7c3cf0d4192eae3
+
+Property:
+https://github.com/emanino/plain_c_nn_benchmark/blob/92901329b63d2efcb3b06305c7c3cf0d4192eae3/benchmarks/reinforcement_learning/safety_properties/lunarlander/lunarlander_15_unsafe.c
+
+Network:
+https://github.com/emanino/plain_c_nn_benchmark/blob/92901329b63d2efcb3b06305c7c3cf0d4192eae3/benchmarks/reinforcement_learning/c_networks/lunarlander.c
+
+Read both files and inspect their required headers and source dependencies.
+Identify the eight input constraints, endpoint inclusivity, input order,
+numeric types, network entry point, and exact output comparison. Preserve
+any additional constraints present in the property. Document where each
+detail came from. If the pinned sources cannot be retrieved, identify the
+missing files and ask me to provide them. Do not guess the bounds, replace
+the network, or generate experimental results from a mock.
+
+2. Use the assignment's repository structure
+
+README.md
+code/
+  src/       Common C checker and any small integration code
+  scripts/   Dependency setup, build, experiments, and replay
+  inputs/    Saved inputs, including candidates from the separate chat
+  results/   Actual run logs and a generated comparison table
+  prompts/   AI prompts and responses used for the work
+
+Keep build products out of Git. Provide a reproducible way to obtain the
+pinned upstream source. Keep helper scripts to the minimum needed for a
+fresh clone. Leave report.pdf for a later stage.
+
+3. Build and verify one common checker
+
+All three methods must use the same compiled C checker. Given one candidate,
+validate that it contains exactly eight finite numbers and satisfies the
+original input constraints. For a valid candidate, run the original network
+and record output[0], output[3], and the verdict. Equality is a violation.
+Keep invalid input separate from a valid input with no violation.
+
+Record inputs and scores with enough precision to replay them. Record the
+compiler version and actual build flags. Use the benchmark's numeric types
+and preserve its comparison semantics.
+
+Before running any measured experiment, demonstrate:
+- One valid input evaluated by the real network.
+- One out-of-range or malformed input rejected by the checker.
+- A small test of the comparison logic covering greater than, equality,
+  and less than. Label these as comparison tests, not network findings.
+
+4. Prepare three distinct experiment methods
+
+A. Seeded random sampling
+Use a fixed, documented seed and sample valid inputs within the original
+constraints. This is the conventional baseline.
+
+B. Direct LLM candidate proposals
+Prepare an English prompt file for a separate GPT-6.2 chat and a simple
+way to import its actual response. The chat proposes numeric inputs directly.
+Save the exact prompt, response, and extracted candidates. Count invalid
+proposals separately. Leave this method pending until I provide the real
+chat response. Never invent a response or silently replace invalid candidates.
+
+C. AI-assisted search script
+As the coding assistant, write a small, understandable search script that
+uses a clearly described strategy different from uniform random sampling.
+For example, it may sample permitted endpoints and the interior if this
+matches the original constraints. Explain the proposed strategy and show
+the script for human review before its measured run. Record what the human
+actually reviewed or changed.
+
+Use up to 10 minutes per method after setup. State the timing and stopping
+rules before the measured runs. Use the same rule for stopping at a confirmed
+violation wherever applicable. For direct chat, record actual proposal and
+checking time, including the model response wait. If a finite batch finishes
+early, record the actual elapsed time and reason for stopping.
+
+Keep smoke tests separate from measured runs. For each measured run, record
+elapsed time, valid inputs checked, invalid candidates, whether a violation
+was confirmed, and the stopping reason. If a violation is confirmed, save the
+exact input, both output scores, and a command that verifies it again. If no
+violation is found, report only what was observed within that run.
+
+5. Write an English README and verify the workflow
+
+Include the project question, pinned sources, prerequisites and versions,
+fresh-clone setup, build instructions, checker usage, the three methods,
+timing rules, result file locations, and exact replay commands. Clearly
+distinguish completed runs from pending ones. Build the comparison table
+from actual logs.
+
+Include an "AI assistance" section. State explicitly:
+"GPT-6.2 was used as the AI coding assistant for this project."
+Then describe the actual tasks it assisted with. Identify the separate
+direct-proposal chat when it has been run. Save the prompts and responses
+relied on under code/prompts/. If an exact transcript is unavailable to you,
+tell me which interaction I need to export; do not reconstruct it as a quote.
+
+Start now by inspecting the pinned files, implementing the checker, and
+running the smoke tests. Then run the seeded baseline, prepare the direct-chat
+prompt, and show me the AI-assisted script for review. At the end, give me:
+- The exact commands that worked in this environment.
+- The paths to the files I should inspect.
+- The remaining manual steps for methods B and C.
+- Any genuine blocker or unverified result.

@@ -1,0 +1,50 @@
+{
+  "method": "baseline",
+  "budget_seconds": 600,
+  "valid": 1,
+  "invalid": 0,
+  "confirmed": true,
+  "build": {
+    "revision": "92901329b63d2efcb3b06305c7c3cf0d4192eae3",
+    "compiler": "clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nTarget: x86_64-unknown-windows-gnu\nThread model: posix\nInstalledDir: C:/Users/USER/projects/personal/cse307-lunarlander-testing",
+    "command": [
+      "C:\\Users\\USER\\projects\\personal\\cse307-lunarlander-testing\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ziglang",
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Ibuild",
+      "code/src/checker.c",
+      "build/lunarlander.c",
+      "-o",
+      "build/checker.exe"
+    ],
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "checker_sha256": "01ccc2075fd13b92b3affd9efc057d6a145a6157e3e22ec47159b9b915b0d30a",
+  "seed": 307,
+  "batch_size": 1024,
+  "witness": {
+    "input": [
+      0.023164412,
+      0.174322248,
+      0.574408412,
+      -0.0138185155,
+      -0.0157806203,
+      -0.186347291,
+      -0.0144539066,
+      0.0162476338
+    ],
+    "output0": -1.61052692,
+    "output3": -2.63362741,
+    "verdict": "violation"
+  },
+  "checking_seconds": 0.006356100086122751,
+  "stop": "first confirmed violation",
+  "elapsed_seconds": 0.006356100086122751,
+  "replay": "python code/scripts/experiment.py replay \"code/results/baseline.json\""
+}

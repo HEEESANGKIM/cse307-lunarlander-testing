@@ -1,0 +1,10 @@
+Read the attached original C files lunarlander.c and lunarlander_15_unsafe.c
+from NeuroCodeBench commit 92901329b63d2efcb3b06305c7c3cf0d4192eae3.
+Using the weights, network computation, and property, propose up to 32
+eight-dimensional inputs that you think could produce output[3] <= output[0]
+with zero-based indexing. All eight inclusive float bounds must hold.
+Propose numbers directly from your analysis of the two files in this chat.
+Do not execute a search, use a checker, or write a search program.
+Return only one candidate per line, in input index order 0 through 7,
+as eight space-separated decimal numbers. Omit headings, bullets and fences.
+Our local C checker will evaluate the rows in the order you give them.
