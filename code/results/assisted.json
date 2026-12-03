@@ -1,0 +1,51 @@
+{
+  "method": "assisted",
+  "budget_seconds": 600,
+  "valid": 1,
+  "invalid": 0,
+  "confirmed": true,
+  "build": {
+    "revision": "92901329b63d2efcb3b06305c7c3cf0d4192eae3",
+    "compiler": "clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nTarget: x86_64-unknown-windows-gnu\nThread model: posix\nInstalledDir: C:/Users/USER/projects/personal/cse307-lunarlander-testing",
+    "command": [
+      "C:\\Users\\USER\\projects\\personal\\cse307-lunarlander-testing\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ziglang",
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Icode/build",
+      "code/src/checker.c",
+      "code/build/lunarlander.c",
+      "-o",
+      "code/build/checker.exe"
+    ],
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "checker_sha256": "0db6edc507b0a5d88074abc11e403bbb5803d92431d5b302e89f9a135ff031fa",
+  "human_review": "Human review by Heesang Kim before the measured run (December 3, 2026).\nThe reviewer confirmed inspecting the two lines in code/scripts/assisted.py:\nyield from product(*bounds) enumerates the endpoint combinations first, and\nif 1 in indices keeps midpoint-containing combinations in the second pass.\nThe reviewer requested execution in that corner-first order without edits.\nThis is an English summary of the review supplied in Korean.",
+  "batch_size": 6561,
+  "script_sha256": "e484a74e6c04107e6fb8c68f51e6bfa0303785455e686d69f9dd60cefe2c10ef",
+  "witness": {
+    "input": [
+      -0.0589662939,
+      0.135607198,
+      0.485236228,
+      -0.0808465481,
+      -0.0706739426,
+      -0.188891813,
+      -0.0643927976,
+      -0.0643927976
+    ],
+    "output0": -1.34614897,
+    "output3": -2.35903144,
+    "verdict": "violation"
+  },
+  "checking_seconds": 0.0061657000333070755,
+  "stop": "first confirmed violation",
+  "elapsed_seconds": 0.0061657000333070755,
+  "replay": "python code/scripts/experiment.py replay \"code/results/assisted.json\""
+}

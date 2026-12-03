@@ -1,0 +1,51 @@
+{
+  "method": "direct",
+  "budget_seconds": 600,
+  "valid": 1,
+  "invalid": 0,
+  "confirmed": true,
+  "build": {
+    "revision": "92901329b63d2efcb3b06305c7c3cf0d4192eae3",
+    "compiler": "clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nTarget: x86_64-unknown-windows-gnu\nThread model: posix\nInstalledDir: C:/Users/USER/projects/personal/cse307-lunarlander-testing",
+    "command": [
+      "C:\\Users\\USER\\projects\\personal\\cse307-lunarlander-testing\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ziglang",
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Icode/build",
+      "code/src/checker.c",
+      "code/build/lunarlander.c",
+      "-o",
+      "code/build/checker.exe"
+    ],
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "checker_sha256": "0db6edc507b0a5d88074abc11e403bbb5803d92431d5b302e89f9a135ff031fa",
+  "model": "GPT-6.2",
+  "proposal_seconds": 154.94,
+  "batch_size": 32,
+  "witness": {
+    "input": [
+      0.0698192865,
+      0.264392793,
+      0.614021838,
+      0.0479390398,
+      -0.0706739426,
+      -0.188891813,
+      0.0643927902,
+      0.0643927902
+    ],
+    "output0": -1.99871218,
+    "output3": -3.06885648,
+    "verdict": "violation"
+  },
+  "checking_seconds": 0.007142100017517805,
+  "stop": "first confirmed violation",
+  "elapsed_seconds": 154.94714210001752,
+  "replay": "python code/scripts/experiment.py replay \"code/results/direct.json\""
+}

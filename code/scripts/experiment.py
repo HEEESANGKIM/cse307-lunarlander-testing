@@ -22,6 +22,7 @@ INPUTS = Path("code/inputs")
 SEED = 307
 BATCH = 1024
 BUDGET = 600
+METHODS = ("baseline", "direct", "b-2", "assisted")
 
 
 def save(path, data):
@@ -52,7 +53,7 @@ def smoke(out):
 def comparison_text(out):
     rows = ["| Method | Elapsed (s) | Valid | Invalid | Violation | Stopping reason |",
             "| --- | ---: | ---: | ---: | --- | --- |"]
-    for name in ("baseline", "direct", "assisted"):
+    for name in METHODS:
         path = out / f"{name}.json"
         if path.exists():
             run = json.loads(path.read_text(encoding="utf-8"))
@@ -83,7 +84,6 @@ def verify():
         repeat = Path(scratch)
         for action in ("smoke", "baseline"):
             subprocess.run([*cli, action, "--out", str(repeat)], check=True)
-        subprocess.run([*cli, "replay", str(RESULTS / "baseline.json")], check=True)
         for name, read in (("smoke.json", read_json), ("baseline-checks.jsonl", read_rows)):
             if read(repeat / name) != read(RESULTS / name):
                 raise SystemExit(f"Reproduction differs from code/results/{name}")
@@ -95,9 +95,18 @@ def verify():
                 raise SystemExit(f"Baseline mismatch for {key}: {actual[key]} != {archived[key]}")
         if actual["build"]["revision"] != archived["build"]["revision"]:
             raise SystemExit("Benchmark revision differs from the archived baseline")
+        for method in METHODS:
+            log = RESULTS / f"{method}.json"
+            if method == "b-2" and not log.exists():
+                continue
+            run = read_json(log)
+            if run["checker_sha256"] != archived["checker_sha256"]:
+                raise SystemExit(f"Different checker executable recorded for {method}")
+            if run["confirmed"]:
+                subprocess.run([*cli, "replay", str(log)], check=True)
         if comparison_text(RESULTS) != (RESULTS / "comparison.md").read_text(encoding="utf-8"):
             raise SystemExit("Archived comparison table disagrees with the measured logs")
-    print("PASS: smoke tests, seeded baseline, witness replay, and comparison table match.")
+    print("PASS: smoke tests, seeded baseline, shared checker, witness replays, and comparison table match.")
 
 
 def uniform(bounds):
@@ -133,9 +142,9 @@ def measure(args):
         if not args.response and wait < BUDGET:
             raise SystemExit("Supply the verbatim chat reply with --response FILE.")
     started = time.perf_counter()
-    if method == "direct":
-        archive = Path("code/prompts/direct-response.txt")
-        extracted = INPUTS / "direct-candidates.txt"
+    if method in ("direct", "b-2"):
+        archive = Path("code/prompts") / f"{method}-response.txt"
+        extracted = INPUTS / f"{method}-candidates.txt"
         lines = []
         if args.response:
             if archive.exists() and archive.read_bytes() != args.response.read_bytes():
@@ -145,6 +154,8 @@ def measure(args):
             lines = [line for line in archive.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
             extracted.write_text("".join(line + "\n" for line in lines), encoding="utf-8")
         run.update(model="GPT-6.2", proposal_seconds=wait, batch_size=len(lines))
+        if method == "b-2":
+            run["interface"] = "ChatGPT, fresh conversation"
         batch = (line.split() for line in lines)
     deadline = started + BUDGET - wait
     stop = "batch exhausted"
@@ -190,7 +201,7 @@ def measure(args):
 def main():
     os.chdir(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["verify", "smoke", "baseline", "direct", "assisted", "replay", "table"])
+    parser.add_argument("action", choices=["verify", "smoke", *METHODS, "replay", "table"])
     parser.add_argument("run", nargs="?", type=Path, help="measured JSON log for replay")
     parser.add_argument("--out", type=Path, default=RESULTS)
     parser.add_argument("--response", type=Path)

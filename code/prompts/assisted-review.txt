@@ -1,0 +1,6 @@
+Human review by Heesang Kim before the measured run (December 3, 2026).
+The reviewer confirmed inspecting the two lines in code/scripts/assisted.py:
+yield from product(*bounds) enumerates the endpoint combinations first, and
+if 1 in indices keeps midpoint-containing combinations in the second pass.
+The reviewer requested execution in that corner-first order without edits.
+This is an English summary of the review supplied in Korean.

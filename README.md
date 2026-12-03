@@ -11,7 +11,11 @@ Can a valid eight-dimensional input make the LunarLander controller return
 `output[3] <= output[0]`? **Yes.** With seed 307, the first random sample gave
 `output[3] = -2.63362741` and `output[0] = -1.61052692`. Replaying the saved
 input reproduced both scores. This establishes a counterexample for the pinned
-C network. The direct-chat and AI-assisted search runs are pending. [Measured run](code/results/baseline.json) · [Method comparison](code/results/comparison.md)
+C network. All three methods found a distinct counterexample on their first
+checked candidate. The direct-proposal run took 154.947 seconds, including
+154.940 seconds from dispatch to receipt of the 32-row batch. The corner-first script took 0.006
+seconds. One run per method cannot establish average search performance.
+[Measured baseline](code/results/baseline.json) · [Method comparison](code/results/comparison.md)
 
 ## Reproduce the recorded result
 
@@ -21,7 +25,7 @@ Git and network access are needed to fetch the benchmark once. The recorded run
 used Windows 11 x86-64, Git 2.55.0.windows.3, Python 3.12.14, and Clang 18.1.6
 from Zig 0.13.0. Inference runs on the CPU. Start from a checkout containing
 `README.md` and `code/`, including the archived evidence in `code/results/`.
-To obtain the project after publication, run
+To obtain the project, run
 
 ```sh
 git clone https://github.com/HEEESANGKIM/cse307-lunarlander-testing.git
@@ -55,15 +59,16 @@ python3 code/scripts/experiment.py verify
 ```
 
 **Expected result.** `verify` runs the smoke tests, regenerates the seed-307
-baseline in a temporary directory, and replays the archived input. The first
+baseline in a temporary directory, and replays each confirmed witness. The first baseline
 candidate must give `output[0] = -1.61052692`, `output[3] = -2.63362741`,
 verdict `violation`, one valid input, and zero invalid inputs. It compares
 the candidate log, stopping reason and smoke results with the archived
-evidence, and checks the comparison table against the saved runs. Success
+evidence, checks that all three run logs identify the same executable by
+SHA-256, and checks the comparison table against the saved runs. Success
 exits 0 and prints
-`PASS: smoke tests, seeded baseline, witness replay, and comparison table match.`
+`PASS: smoke tests, seeded baseline, shared checker, witness replays, and comparison table match.`
 A mismatch exits nonzero. Runtime and compiler metadata can vary between
-machines. Methods B and C have separate prerequisites below.
+machines.
 
 **Build files.** The submission includes the build and test scripts in
 `code/scripts/` and the recorded experiment logs in `code/results/`.
@@ -74,7 +79,8 @@ this directory and the upstream source cache `.upstream/`.
 The build uses `-std=c11 -O2 -fno-fast-math -ffp-contract=off -Icode/build`.
 `code/build/build.json` records the current compiler and command. Each measured
 run preserves its original command, including the former `build/` path in the
-archived baseline.
+[first baseline](code/results/initial/baseline.json). The comparison uses a
+new seed-307 run made with the exact executable used for B and C.
 
 ## What the checker tests
 
@@ -141,18 +147,15 @@ beside the archived run and replay the repeat, use a new output directory.
 .venv/Scripts/python.exe code/scripts/experiment.py replay code/build/repeat-run/baseline.json
 ```
 
-**B. Direct proposals from a separate GPT-6.2 chat.** Open a fresh chat, attach
-`code/build/lunarlander.c` and `code/build/lunarlander_15_unsafe.c`, and send the exact
-prompt below. Time from sending the prompt through receipt of the entire
-response, including the model wait. Save the verbatim response as UTF-8 text.
-Supply the observed seconds and the file path when prompted here. If the
-600-second limit expires before a reply, use `direct --proposal-seconds 600`
-to record the timeout. [Direct proposal prompt](code/prompts/direct-prompt.txt)
+**B. Direct proposals from an independent GPT-6.2 conversation.** A fresh
+`gpt-6.2-sol` agent received the pinned network, the property and the prompt.
+It returned 32 rows. The checker confirmed the first row and stopped. To
+recheck the archived batch, use its recorded proposal time. A new live run
+requires measuring the new response wait from dispatch through receipt.
+[Session and timing](code/prompts/direct-session.md) · [Prompt](code/prompts/direct-prompt.txt) · [Response](code/prompts/direct-response.txt)
 
 ```powershell
-$reply = Read-Host 'Path to the verbatim response'
-$seconds = Read-Host 'Measured proposal time in seconds'
-.venv/Scripts/python.exe code/scripts/experiment.py direct --response "$reply" --proposal-seconds $seconds
+.venv/Scripts/python.exe code/scripts/experiment.py direct --response code/prompts/direct-response.txt --proposal-seconds 154.940 --out code/build/recheck-direct
 ```
 
 The importer archives the response under `code/prompts/direct-response.txt`
@@ -162,28 +165,45 @@ and out-of-range rows count as invalid when checked. Rows after a stopping
 condition remain available in the extracted batch. The remaining checking
 budget is 600 seconds minus the actual proposal time.
 
-**C. AI-assisted search, awaiting human review.** Review the complete generator
-below. It visits all 256 combinations of lower and upper endpoints first.
-It then visits combinations that include at least one midpoint, for 6,561
-distinct candidates in total. Corners test simultaneous extremes that
-continuous random sampling rarely visits. The midpoint pass samples faces
-and the interior. Record what you inspected and any edits you actually made
-in `code/prompts/assisted-review.txt`, then run the reviewed version.
-[Search script for review](code/scripts/assisted.py)
+**B-2. Standard ChatGPT conversation (additional trial).** Use a new GPT-6.2
+conversation in ChatGPT. Attach the pinned files `code/build/lunarlander.c`
+and `code/build/lunarlander_15_unsafe.c`. Send the same
+[direct-proposal prompt](code/prompts/direct-prompt.txt). Measure from sending
+the prompt until the complete response arrives. Keep the entire reply in a
+UTF-8 text file. The same checker, 600-second total budget and first-violation
+rule apply. The command below archives the reply and imported candidates under
+the `b-2` name and records the result in `code/results/b-2.json`.
 
 ```powershell
-.venv/Scripts/python.exe code/scripts/experiment.py assisted --review code/prompts/assisted-review.txt
+$reply = Read-Host 'Path to the complete B-2 response'
+$seconds = Read-Host 'Measured seconds from sending to receipt'
+.venv/Scripts/python.exe code/scripts/experiment.py b-2 --response "$reply" --proposal-seconds $seconds
+```
+
+If no answer arrives by the 600-second deadline, record that observed outcome
+with `b-2 --proposal-seconds 600`. The comparison table shows the trial as
+pending until an actual run is recorded.
+
+**C. AI-assisted search.** Heesang reviewed the two lines that put the
+256 corners first and admit only midpoint-containing combinations in the
+second pass. He approved that order without edits. The grid contains 6,561
+possible candidates. The first corner (all eight lower bounds) produced a
+violation, so no midpoint was tested. Repeat with the recorded review in a
+fresh output directory. [Generator](code/scripts/assisted.py) ·
+[Human review](code/prompts/assisted-review.txt) · [Measured run](code/results/assisted.json)
+
+```powershell
+.venv/Scripts/python.exe code/scripts/experiment.py assisted --review code/prompts/assisted-review.txt --out code/build/repeat-assisted
 ```
 
 Each run writes `code/results/<method>-checks.jsonl` and
 `code/results/<method>.json`. The latter contains the stopping reason, timing,
 counts, build, and any witness and replay command. The runner rebuilds the
 comparison from the JSON logs after each run. To regenerate it independently
-or replay a future witness, use the following commands.
+or replay the saved witnesses, use the following commands.
 
 ```powershell
 .venv/Scripts/python.exe code/scripts/experiment.py table
-# After a direct or assisted run records a witness:
 .venv/Scripts/python.exe code/scripts/experiment.py replay code/results/direct.json
 .venv/Scripts/python.exe code/scripts/experiment.py replay code/results/assisted.json
 ```
@@ -192,8 +212,9 @@ or replay a future witness, use the following commands.
 
 GPT-6.2 was used as the AI coding assistant for this project.
 It inspected the pinned sources, integrated the C checker, wrote the sampling
-and import scripts, ran the smoke tests and seeded baseline, and replayed the
-witness. The separate GPT-6.2 proposal chat and human review of the assisted
-script are pending. The exact English implementation request and the assistant's
+and import scripts, ran all three methods, and replayed their witnesses.
+The independent GPT-6.2 agent proposed the numeric inputs for method B.
+Heesang selected the independent-agent setup and reviewed the corner-first
+generator before method C. The exact English implementation request and the assistant's
 technical handoff are saved below. The full implementation conversation still
 needs to be exported by the project member. [Implementation request](code/prompts/implementation-request.txt) · [Technical handoff](code/prompts/implementation-response.md)
