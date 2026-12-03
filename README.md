@@ -1,7 +1,7 @@
 # SBU Computer Science at SUNY Korea
 
 **Heesang Kim** · heesang.kim@stonybrook.edu  
-**Teammate:** Student A
+**Jeehun Chung:** jeehun.chung@stonybrook.edu
 
 ## CSE 307 Capstone Project 3 — Testing a C neural network controller
 
