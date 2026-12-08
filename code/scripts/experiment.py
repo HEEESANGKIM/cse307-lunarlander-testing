@@ -22,7 +22,7 @@ INPUTS = Path("code/inputs")
 SEED = 307
 BATCH = 1024
 BUDGET = 600
-METHODS = ("baseline", "direct", "b-2", "assisted")
+METHODS = ("baseline", "direct", "assisted")
 
 
 def save(path, data):
@@ -97,8 +97,6 @@ def verify():
             raise SystemExit("Benchmark revision differs from the archived baseline")
         for method in METHODS:
             log = RESULTS / f"{method}.json"
-            if method == "b-2" and not log.exists():
-                continue
             run = read_json(log)
             if run["checker_sha256"] != archived["checker_sha256"]:
                 raise SystemExit(f"Different checker executable recorded for {method}")
@@ -142,7 +140,7 @@ def measure(args):
         if not args.response and wait < BUDGET:
             raise SystemExit("Supply the verbatim chat reply with --response FILE.")
     started = time.perf_counter()
-    if method in ("direct", "b-2"):
+    if method == "direct":
         archive = Path("code/prompts") / f"{method}-response.txt"
         extracted = INPUTS / f"{method}-candidates.txt"
         lines = []
@@ -154,8 +152,6 @@ def measure(args):
             lines = [line for line in archive.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
             extracted.write_text("".join(line + "\n" for line in lines), encoding="utf-8")
         run.update(model="GPT-6.2", proposal_seconds=wait, batch_size=len(lines))
-        if method == "b-2":
-            run["interface"] = "ChatGPT, fresh conversation"
         batch = (line.split() for line in lines)
     deadline = started + BUDGET - wait
     stop = "batch exhausted"

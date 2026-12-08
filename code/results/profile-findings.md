@@ -40,3 +40,5 @@ Moving axis 5 from low to high widened the violation by the largest average amou
 ## Reproduction
 
 With the checker built, run `python code/scripts/profile_search.py --out code/build/profile-repeat` from the repository root, choosing a fresh output directory. The script records each input, two scores and verdict in `checks.jsonl`, then calculates `summary.json` from those same observations. On the recorded build the checker SHA-256 matches the three original runs. Compare row logs and aggregate values on replay. This follow-up uses fixed candidate counts and supplies no additional time-to-first-witness measurements.
+
+A Windows rebuild on December 8 reproduced all 7,617 rows byte for byte and every aggregate value. Only the executable identifier (`checker_sha256`) differed in the new summary. Repeating the original A, B and C searches with the rebuilt checker also reproduced their saved witnesses, scores, valid and invalid counts, and stopping reasons.

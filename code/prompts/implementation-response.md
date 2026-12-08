@@ -22,7 +22,6 @@ For method C, review [the generator](../scripts/assisted.py). It evaluates the
 The proposed order is deterministic. Record your actual review and edits
 before running the measured search.
 
-This handoff was written in English for the project record. To complete the
-interaction history, export the user-visible implementation conversation that
-starts with the attached English project brief and includes the instructor
-name confirmation and final implementation response.
+This English handoff records the initial implementation stage. The
+[implementation request](implementation-request.txt) gives its scope. The
+[comparison table](../results/comparison.md) records the subsequent runs.

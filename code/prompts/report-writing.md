@@ -1,28 +1,26 @@
-# Prompt for drafting the CSE 307 report
+# Writing prompt for the CSE 307 report
 
-Use the following prompt in a writing session. For a chat without repository access, attach the files listed below with their filenames. The row log is only needed for candidate-level analysis or a new distribution plot.
-
-## Evidence to attach
-
-| Files | Use |
-| --- | --- |
-| `README.md`, `code/src/checker.c` | Research question, pinned sources, binary32 inputs, inclusive bounds, comparison and reproduction commands |
-| `code/results/comparison.md`, `baseline.json`, `direct.json`, `assisted.json` in `code/results/` | Original time-to-first-witness measurements, exact inputs and scores, stopping rules and replay |
-| `code/prompts/direct-session.md`, `code/prompts/assisted-review.txt` | Proposal timing, AI use and documented student decisions |
-| `code/results/profile/summary.json`, `code/results/profile-findings.md`, `code/scripts/profile_search.py` | Follow-up protocol, aggregate and subgroup results, comparable first 32 positions and per-axis paired differences |
-| `code/results/profile/checks.jsonl` (optional) | One actual checker verdict per proposed row, in order, for figures or spot checks |
+Give the writing assistant this prompt and the repository files listed below. Use the local checkout for the latest evidence. If the assistant cannot read the checkout, attach the files and preserve their repository-relative names.
 
 ## Prompt
 
-Draft an English short empirical paper for a CSE 307 reader who has not seen the repository. Produce an editable Markdown draft suitable for conversion to PDF. When working in this checkout, save the manuscript, figures and exports under `local-notes/report/`. Keep a source path or table/figure pointer next to every quantitative claim. Use only the attached evidence. Mark unavailable team details, transcripts or measurements as pending.
+Write a short empirical paper in English for a reader unfamiliar with this LunarLander project. Keep the editable manuscript, optional figures and PDF under `local-notes/report/`. Name the PDF `report.pdf`. The team will confirm individual contributions later. A draft may mark those entries as pending. The submission copy must include a confirmed entry for each member.
 
-1. **Title and Abstract.** Identify the pinned LunarLander C controller, the property tested, the approaches, one replayable finding and the scope of inference.
-2. **Introduction.** Ask whether any permitted eight-dimensional input has `output[3] <= output[0]`. Explain what evidence answers the existence question and why one successful query per method leaves method performance unresolved.
-3. **Background.** Explain a single CPU forward pass, the eight inclusive intervals, binary32 parsing, the two action scores and equality. Define the signed gap as score 3 minus score 0. Lower gaps represent larger violations. The checker supplies the verdict.
-4. **Methods.** Describe A (uniform seeded sampling), B (one independent model response) and C (human-reviewed corner-first grid). Distinguish the official 600-second, first-witness search from the subsequent fixed-candidate profiling. State the seeds, order, denominators, and overlap with the original evidence. Attribute human and AI contributions using the documented actions.
-5. **Results.** Include a first-witness table with elapsed seconds, valid/invalid counts, scores and stopping reason. Quote one exact eight-value witness and its replay command. For B, split the full-response wait from checking. Add a second table from `summary.json` showing checked, valid, distinct valid, violations, holds and signed gap minimum/median/maximum. Describe the equal-size prefixes and variability within A, within B's one batch, and between C's corners and midpoint-containing rows.
-6. **Figures when informative.** For one figure, use `endpoint_effects` to show each axis's mean change in the gap from low to high with the other seven grid levels fixed. Draw a zero reference, mark the mean, and label the min–max spread across matched pairs and the pair count. These ranges describe observed grid contexts. A distribution plot requires the raw row log, consistent axes and per-method denominators. Cite the generating file and fields in the caption. Skip any figure lacking data.
-7. **Discussion and threats to validity.** Distinguish input-space sampling, one handoff to a model, and deterministic finite-grid coverage. Discuss the differences in candidate budgets, boundary coverage and dependence. Relate the observed margins to the zero threshold. Keep claims within this property and these candidates. Universal verification, flight trajectories, average method speed and repeatability across model sessions would require other evidence.
-8. **Conclusion, reproducibility, contributions and references.** Answer the research question, list the stored evidence and commands, identify the separate B-2 status from the comparison table, and use the pinned primary source links in the README. Identify only verified contributions. Label any proposed future work explicitly.
+1. **Abstract and introduction.** State the project question explicitly. Can a permitted eight-dimensional input make the pinned C controller return `output[3] <= output[0]`? Give the answer and explain what evidence suffices to establish it.
+2. **Background and methods.** Explain the eight inclusive input intervals, the single CPU inference and why equality violates the property. Describe how A draws uniform inputs, B uses candidates from one independent model response, and C tries grid corners first. State the common checker, 600-second budget, stopping rules and replay procedure. Identify the subsequent fixed-candidate study as a separate experiment.
+3. **Comparison table.** Use one row per method from the original timed runs. Include elapsed seconds, valid and invalid counts, both output scores, verdict, stopping reason, and the repository path to that row's JSON. For B, identify the archived proposal wait and the local checking time. Show one exact eight-value witness with its replay command.
+4. **Findings and limitations.** Interpret the comparison and explain what the witnesses establish. Use a separate paragraph or table for follow-up counts and score gaps. Identify which candidates each method covered and state the denominator. Discuss what one timing per method, one model response, and a finite grid leave unresolved. Distinguish a controller score comparison from a landing outcome. Include a figure only if it helps explain a finding, with a caption naming the data and units.
+5. **Member contributions and AI use.** Give Heesang Kim and Jeehun Chung separate entries. Use confirmed actions and identify any supporting record. The team has deferred the final contribution statements. Use “Pending team confirmation” where needed. Document GPT-6.2 coding assistance and the independent proposal session separately from student contributions.
+6. **Conclusion and supporting files.** Answer the question in plain language. Beside each main result or in a compact evidence table, name the precise repository-relative file and the field, row or group supporting the claim. Keep paths readable in the exported PDF. Give the build and verification commands from the README.
 
-Before returning the draft, recompute each displayed denominator and rounding from its named file. Keep the original three timed counts separate from the follow-up counts. Report missing attachments by name and omit claims that depend on them.
+Before exporting, check every table value against its named source, including units, rounding and denominators. Check that the PDF contains the question, methods, comparison table, findings, limitations, both contribution entries, and file references for every main result. If evidence is missing, flag the specific gap in the draft.
+
+## Repository evidence
+
+| Claim or section | Files and fields to use |
+| --- | --- |
+| Project, team, property and common checker | `README.md` for names, pinned source links and commands. `code/src/checker.c` for validation and comparison. `code/scripts/experiment.py` and `code/scripts/assisted.py` for generation, stopping and replay. |
+| Original A/B/C comparison and exact witnesses | `code/results/comparison.md`, backed by `code/results/baseline.json`, `code/results/direct.json` and `code/results/assisted.json`. Read `elapsed_seconds`, `valid`, `invalid`, `stop`, `witness` and `replay`. |
+| B latency and documented human review | `code/results/direct.json` fields `proposal_seconds` and `checking_seconds`; `code/prompts/direct-session.md` for the timing interval; `code/prompts/assisted-review.txt` for Heesang's recorded grid review. |
+| Follow-up counts, gaps and coverage | `code/results/profile/summary.json` groups `methods`, `groups`, `first_32` and `near_endpoint_axis_counts`. Use `code/results/profile-findings.md` for interpretation and `code/scripts/profile_search.py` for calculations. |
+| Optional axis figure or candidate-level claim | `code/results/profile/summary.json` field `endpoint_effects` for matched endpoint changes. Use `code/results/profile/checks.jsonl` for individual evaluated inputs, scores and verdicts. |
