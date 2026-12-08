@@ -17,6 +17,11 @@ checked candidate. The direct-proposal run took 154.947 seconds, including
 seconds. One run per method cannot establish average search performance.
 [Measured baseline](code/results/baseline.json) · [Method comparison](code/results/comparison.md)
 
+The fixed-candidate follow-up checked 1,024 uniform draws, all 32 archived
+model proposals and the complete 6,561-point grid. All 7,617 evaluations
+violated the property. The analysis compares score gaps, endpoint coverage
+and paired changes along each grid axis. [Follow-up results and reproduction](code/results/profile-findings.md) · [Evidence and paper-writing prompt](code/prompts/report-writing.md)
+
 ## Reproduce the recorded result
 
 Run commands from the repository root. The checker requires a C11 compiler

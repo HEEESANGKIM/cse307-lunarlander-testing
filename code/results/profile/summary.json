@@ -1,0 +1,295 @@
+{
+  "revision": "92901329b63d2efcb3b06305c7c3cf0d4192eae3",
+  "checker_sha256": "0db6edc507b0a5d88074abc11e403bbb5803d92431d5b302e89f9a135ff031fa",
+  "gap_definition": "output3 - output0 using the printed checker scores",
+  "methods": [
+    {
+      "group": "A",
+      "checked": 1024,
+      "valid": 1024,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 1024,
+      "unique_valid": 1024,
+      "min_gap": -1.241354823,
+      "median_gap": -1.0775271490000002,
+      "max_gap": -0.9396569799999999
+    },
+    {
+      "group": "B",
+      "checked": 32,
+      "valid": 32,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 32,
+      "unique_valid": 32,
+      "min_gap": -1.209343553,
+      "median_gap": -1.0707767049999999,
+      "max_gap": -0.9662531699999999
+    },
+    {
+      "group": "C",
+      "checked": 6561,
+      "valid": 6561,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 6561,
+      "unique_valid": 6561,
+      "min_gap": -1.316040248,
+      "median_gap": -1.07929677,
+      "max_gap": -0.8815574600000002
+    }
+  ],
+  "groups": [
+    {
+      "group": "A/307",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.215050966,
+      "median_gap": -1.0785113575,
+      "max_gap": -0.95151615
+    },
+    {
+      "group": "A/308",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.241354823,
+      "median_gap": -1.077268976055,
+      "max_gap": -0.9396569799999999
+    },
+    {
+      "group": "A/309",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.199066222,
+      "median_gap": -1.084759773,
+      "max_gap": -0.9398013299999999
+    },
+    {
+      "group": "A/310",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.218106687,
+      "median_gap": -1.0783955500000002,
+      "max_gap": -0.9641715299999998
+    },
+    {
+      "group": "A/311",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.196574718,
+      "median_gap": -1.0803312345,
+      "max_gap": -0.9765577300000001
+    },
+    {
+      "group": "A/312",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.225243509,
+      "median_gap": -1.0746607934999999,
+      "max_gap": -0.9732420399999999
+    },
+    {
+      "group": "A/313",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.235190272,
+      "median_gap": -1.0646975980000002,
+      "max_gap": -0.9672106500000002
+    },
+    {
+      "group": "A/314",
+      "checked": 128,
+      "valid": 128,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 128,
+      "unique_valid": 128,
+      "min_gap": -1.236754566,
+      "median_gap": -1.085459085,
+      "max_gap": -0.9437978299999998
+    },
+    {
+      "group": "B/archived",
+      "checked": 32,
+      "valid": 32,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 32,
+      "unique_valid": 32,
+      "min_gap": -1.209343553,
+      "median_gap": -1.0707767049999999,
+      "max_gap": -0.9662531699999999
+    },
+    {
+      "group": "C/corners",
+      "checked": 256,
+      "valid": 256,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 256,
+      "unique_valid": 256,
+      "min_gap": -1.316040248,
+      "median_gap": -1.077310558,
+      "max_gap": -0.8815574600000002
+    },
+    {
+      "group": "C/with_midpoint",
+      "checked": 6305,
+      "valid": 6305,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 6305,
+      "unique_valid": 6305,
+      "min_gap": -1.315790802,
+      "median_gap": -1.079428316,
+      "max_gap": -0.88768483
+    }
+  ],
+  "first_32": [
+    {
+      "group": "A",
+      "checked": 32,
+      "valid": 32,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 32,
+      "unique_valid": 32,
+      "min_gap": -1.2048029900000001,
+      "median_gap": -1.074195834,
+      "max_gap": -0.981491686
+    },
+    {
+      "group": "B",
+      "checked": 32,
+      "valid": 32,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 32,
+      "unique_valid": 32,
+      "min_gap": -1.209343553,
+      "median_gap": -1.0707767049999999,
+      "max_gap": -0.9662531699999999
+    },
+    {
+      "group": "C",
+      "checked": 32,
+      "valid": 32,
+      "invalid": 0,
+      "holds": 0,
+      "violations": 32,
+      "unique_valid": 32,
+      "min_gap": -1.181118742,
+      "median_gap": -1.0164487347,
+      "max_gap": -0.8983260399999999
+    }
+  ],
+  "near_endpoint_axis_counts": {
+    "A": {
+      "0": 869,
+      "1": 142,
+      "2": 13
+    },
+    "B": {
+      "7": 10,
+      "8": 22
+    },
+    "C": {
+      "0": 1,
+      "1": 16,
+      "2": 112,
+      "3": 448,
+      "4": 1120,
+      "5": 1792,
+      "6": 1792,
+      "7": 1024,
+      "8": 256
+    }
+  },
+  "endpoint_effects": [
+    {
+      "axis": 0,
+      "pairs": 2187,
+      "mean_change": 0.02908107871563466,
+      "min_change": -0.00046741000000016797,
+      "max_change": 0.055454490000000245
+    },
+    {
+      "axis": 1,
+      "pairs": 2187,
+      "mean_change": -0.03802920832286191,
+      "min_change": -0.057097309999999846,
+      "max_change": -0.022936579999999873
+    },
+    {
+      "axis": 2,
+      "pairs": 2187,
+      "mean_change": -0.08661531411976543,
+      "min_change": -0.1288096470000002,
+      "max_change": -0.04775670099999996
+    },
+    {
+      "axis": 3,
+      "pairs": 2187,
+      "mean_change": 0.10192331412805852,
+      "min_change": 0.014807819999999916,
+      "max_change": 0.16123508205999992
+    },
+    {
+      "axis": 4,
+      "pairs": 2187,
+      "mean_change": -0.04116099636954458,
+      "min_change": -0.08849135500000016,
+      "max_change": -0.0018250899999996406
+    },
+    {
+      "axis": 5,
+      "pairs": 2187,
+      "mean_change": -0.11016752893948789,
+      "min_change": -0.16075223800000016,
+      "max_change": -0.05598969099999995
+    },
+    {
+      "axis": 6,
+      "pairs": 2187,
+      "mean_change": 0.017573916359161407,
+      "min_change": 0.003654720000000111,
+      "max_change": 0.03172137330000013
+    },
+    {
+      "axis": 7,
+      "pairs": 2187,
+      "mean_change": -0.013339584302035202,
+      "min_change": -0.03521467,
+      "max_change": 0.008819223000000154
+    }
+  ]
+}

@@ -109,9 +109,9 @@ def verify():
     print("PASS: smoke tests, seeded baseline, shared checker, witness replays, and comparison table match.")
 
 
-def uniform(bounds):
-    rng = random.Random(SEED)
-    for _ in range(BATCH):
+def uniform(bounds, seed=SEED, count=BATCH):
+    rng = random.Random(seed)
+    for _ in range(count):
         yield tuple(rng.uniform(low, high) for low, high in bounds)
 
 
