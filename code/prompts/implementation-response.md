@@ -17,10 +17,14 @@ pinned C source files in a separate GPT-6.2 chat. Preserve the actual reply
 and elapsed proposal time. The experiment runner imports each nonblank line
 in order and records the output of the same C checker.
 
-For method C, review [the generator](../scripts/assisted.py). It evaluates the
-256 corners first and then enumerates grid points with at least one midpoint.
-The proposed order is deterministic. Record your actual review and edits
-before running the measured search.
+For method C, the project member reviewed the unchanged [generator](../scripts/assisted.py)
+after a walkthrough on December 9, 2026 and approved a post-review reproduction.
+It evaluates the 256 corners first and then enumerates grid points with at
+least one midpoint. The original December 3 run preceded that review and is
+retained as a pre-review pilot. The new result is recorded separately in
+`code/results/assisted-reviewed-2026-12-09.json`; it confirms the same witness.
+The two runs use different checker binary hashes, so only the original timed
+comparison remains in `code/results/comparison.md`.
 
 This English handoff records the initial implementation stage. The
 [implementation request](implementation-request.txt) gives its scope. The

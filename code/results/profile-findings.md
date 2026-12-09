@@ -2,6 +2,8 @@
 
 The original runs established existence. Each stopped after one valid input and replayed the resulting violation. The follow-up kept checking after a violation to see how the score gap and input locations varied. All **7,617** follow-up evaluations violated the property. The first witness from each original search occurs again in its corresponding profile. [Original runs](comparison.md) · [Profile summary](profile/summary.json) · [Row-level evidence](profile/checks.jsonl)
 
+This full-grid profile was completed on December 8, 2026, before the project member reviewed the C generator on December 9. That later review led to a separate one-witness C reproduction; it does not retroactively change the provenance of these 7,617 evaluations. See the [post-review run record](assisted-review-rerun-2026-12-09.md).
+
 ## Candidate sets and score gaps
 
 The signed gap is the printed `output3` minus the printed `output0`. The C checker decides the verdict using binary32 scores. A gap of zero is a violation. Larger negative magnitudes place an observation farther below the threshold.
@@ -39,6 +41,6 @@ Moving axis 5 from low to high widened the violation by the largest average amou
 
 ## Reproduction
 
-With the checker built, run `python code/scripts/profile_search.py --out code/build/profile-repeat` from the repository root, choosing a fresh output directory. The script records each input, two scores and verdict in `checks.jsonl`, then calculates `summary.json` from those same observations. On the recorded build the checker SHA-256 matches the three original runs. Compare row logs and aggregate values on replay. This follow-up uses fixed candidate counts and supplies no additional time-to-first-witness measurements.
+With the checker built, run `python code/scripts/profile_search.py --out code/build/profile-repeat` from the repository root, choosing a fresh output directory. The script records each input, two scores and verdict in `checks.jsonl`, then calculates `summary.json` from those same observations. Compare row logs and aggregate values on replay. This follow-up uses fixed candidate counts and supplies no additional time-to-first-witness measurements.
 
-A Windows rebuild on December 8 reproduced all 7,617 rows byte for byte and every aggregate value. Only the executable identifier (`checker_sha256`) differed in the new summary. Repeating the original A, B and C searches with the rebuilt checker also reproduced their saved witnesses, scores, valid and invalid counts, and stopping reasons.
+A Windows rebuild on December 8 reproduced all 7,617 rows byte for byte and every aggregate value; only the executable identifier (`checker_sha256`) differed in the rebuilt summary. Repeating the original A, B and C searches with that rebuilt checker also reproduced their saved witnesses, scores, valid and invalid counts, and stopping reasons. The December 9 reviewed C reproduction used that rebuilt checker identity and is reported separately because the original A/B/C comparison used a different binary hash.

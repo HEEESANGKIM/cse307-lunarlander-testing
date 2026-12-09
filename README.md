@@ -4,7 +4,7 @@ SBU Computer Science at SUNY Korea · Professor Zhoulai Fu
 
 Heesang Kim (heesang.kim@stonybrook.edu) and Jeehun Chung (jeehun.chung@stonybrook.edu)
 
-We test whether an allowed eight-dimensional input can make the controller return `output[3] <= output[0]` using seeded random sampling (A), direct AI proposals (B), and a human-reviewed grid search (C).
+We test whether an allowed eight-dimensional input can make the controller return `output[3] <= output[0]` using seeded random sampling (A), direct AI proposals (B), and an AI-assisted grid search (C). The original C run preceded human review; a post-review reproduction is recorded separately.
 
 ## Setup, build and test
 
@@ -43,11 +43,15 @@ python code/scripts/experiment.py direct --response code/prompts/direct-response
 python code/scripts/experiment.py assisted --review code/prompts/assisted-review.txt --out code/build/repeat
 ```
 
+`code/results/comparison.md` preserves the original same-checker A/B/C timed comparison. The separately reviewed C reproduction from December 9, 2026 is documented in [its run record](code/results/assisted-review-rerun-2026-12-09.md) and [JSON log](code/results/assisted-reviewed-2026-12-09.json). It confirms the known witness and uses a different checker binary hash, so it is not folded into the original comparison table.
+
 To reproduce the optional full-candidate analysis, run `python code/scripts/profile_search.py --out code/build/profile-repeat`. [Archived results](code/results/)
 
 ## AI assistance
 
 GPT-6.2 was used as the AI coding assistant for this project. A separate `gpt-6.2-sol` session proposed the inputs for method B. [Original proposal prompt](code/prompts/direct-prompt.txt)
+
+The project member reviewed and approved the unchanged C grid strategy on December 9, 2026, before the separate post-review reproduction. The original December 3 C run happened before that review and is retained as a pre-review pilot.
 
 ### Run this repository with an AI coding assistant
 

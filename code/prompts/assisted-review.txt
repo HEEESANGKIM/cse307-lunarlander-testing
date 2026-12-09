@@ -1,6 +1,13 @@
-Human review by Heesang Kim before the measured run (December 3, 2026).
-The reviewer confirmed inspecting the two lines in code/scripts/assisted.py:
-yield from product(*bounds) enumerates the endpoint combinations first, and
-if 1 in indices keeps midpoint-containing combinations in the second pass.
-The reviewer requested execution in that corner-first order without edits.
-This is an English summary of the review supplied in Korean.
+Human review and approval received in the project chat on December 9, 2026.
+
+The project member reviewed the existing C strategy and its generator logic
+after a walkthrough of code/scripts/assisted.py. The approved strategy is
+unchanged: enumerate all 2^8 = 256 endpoint corners first, then enumerate
+the remaining three-level grid points that contain at least one midpoint,
+for 3^8 = 6,561 unique candidates total. No code change was requested.
+
+This approval applies to the new post-review reproduction only. The original
+December 3 C run happened before this approval and is not retroactively
+described as human-reviewed. The new run uses the same deterministic
+generator and common C checker; it confirms the previously discovered
+counterexample rather than making a new first discovery.

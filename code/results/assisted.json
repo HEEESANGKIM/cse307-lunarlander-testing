@@ -26,7 +26,7 @@
     "platform": "Windows-11-10.0.26200-SP0"
   },
   "checker_sha256": "0db6edc507b0a5d88074abc11e403bbb5803d92431d5b302e89f9a135ff031fa",
-  "human_review": "Human review by Heesang Kim before the measured run (December 3, 2026).\nThe reviewer confirmed inspecting the two lines in code/scripts/assisted.py:\nyield from product(*bounds) enumerates the endpoint combinations first, and\nif 1 in indices keeps midpoint-containing combinations in the second pass.\nThe reviewer requested execution in that corner-first order without edits.\nThis is an English summary of the review supplied in Korean.",
+  "human_review": "No human review occurred before this original December 3, 2026 run. The coding agent ran the script before the project member reviewed it. Retained as a pre-review pilot; see assisted-review.txt and assisted-reviewed-2026-12-09.json for the later review and separate reproduction.",
   "batch_size": 6561,
   "script_sha256": "e484a74e6c04107e6fb8c68f51e6bfa0303785455e686d69f9dd60cefe2c10ef",
   "witness": {

@@ -1,0 +1,51 @@
+{
+  "method": "assisted",
+  "budget_seconds": 600,
+  "valid": 1,
+  "invalid": 0,
+  "confirmed": true,
+  "build": {
+    "revision": "92901329b63d2efcb3b06305c7c3cf0d4192eae3",
+    "compiler": "clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nTarget: x86_64-unknown-windows-gnu\nThread model: posix\nInstalledDir: C:/Users/USER/projects/personal/cse307-lunarlander-testing",
+    "command": [
+      "C:\\Users\\USER\\projects\\personal\\cse307-lunarlander-testing\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ziglang",
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Icode/build",
+      "code/src/checker.c",
+      "code/build/lunarlander.c",
+      "-o",
+      "code/build/checker.exe"
+    ],
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "checker_sha256": "0f9c850c1f2816f85febdbbf1fffb00b637386aa27aaf22c9cf2ab3526e957b0",
+  "human_review": "Human review and approval received in the project chat on December 9, 2026.\n\nThe project member reviewed the existing C strategy and its generator logic\nafter a walkthrough of code/scripts/assisted.py. The approved strategy is\nunchanged: enumerate all 2^8 = 256 endpoint corners first, then enumerate\nthe remaining three-level grid points that contain at least one midpoint,\nfor 3^8 = 6,561 unique candidates total. No code change was requested.\n\nThis approval applies to the new post-review reproduction only. The original\nDecember 3 C run happened before this approval and is not retroactively\ndescribed as human-reviewed. The new run uses the same deterministic\ngenerator and common C checker; it confirms the previously discovered\ncounterexample rather than making a new first discovery.",
+  "batch_size": 6561,
+  "script_sha256": "e484a74e6c04107e6fb8c68f51e6bfa0303785455e686d69f9dd60cefe2c10ef",
+  "witness": {
+    "input": [
+      -0.0589662939,
+      0.135607198,
+      0.485236228,
+      -0.0808465481,
+      -0.0706739426,
+      -0.188891813,
+      -0.0643927976,
+      -0.0643927976
+    ],
+    "output0": -1.34614897,
+    "output3": -2.35903144,
+    "verdict": "violation"
+  },
+  "checking_seconds": 0.005532199997105636,
+  "stop": "first confirmed violation",
+  "elapsed_seconds": 0.005532199997105636,
+  "replay": "python code/scripts/experiment.py replay code/results/assisted-reviewed-2026-12-09.json"
+}
