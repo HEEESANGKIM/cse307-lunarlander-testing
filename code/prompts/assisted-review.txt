@@ -1,4 +1,4 @@
-Human review by Heesang Kim before the measured run (December 3, 2026).
+Human review by Jeehun Chung (December 3, 2026).
 The reviewer confirmed inspecting the two lines in code/scripts/assisted.py:
 yield from product(*bounds) enumerates the endpoint combinations first, and
 if 1 in indices keeps midpoint-containing combinations in the second pass.
